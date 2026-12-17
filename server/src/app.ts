@@ -53,23 +53,6 @@ app.get(
   },
 );
 
-// get homepage products
-app.get(
-  "/api/products",
-  async (req: Request, res: Response, next: NextFunction) => {
-    try {
-      const products = await db.orm.public.Product.orderBy((p) =>
-        p.createdAt.desc(),
-      )
-        .limit(8)
-        .all();
-      res.status(200).json({ products });
-    } catch (err) {
-      next(err);
-    }
-  },
-);
-
 // get all products per categoryTitle
 app.get(
   "/api/categories/:categoryTitle",
@@ -140,14 +123,12 @@ app.get(
         const currentRevenue = chartDataPerDay.get(date) || 0;
         chartDataPerDay.set(date, currentRevenue + parseFloat(order.total));
       });
-      res
-        .status(200)
-        .json(
-          Array.from(chartDataPerDay.entries()).map(([date, total]) => ({
-            date,
-            total,
-          })),
-        );
+      res.status(200).json(
+        Array.from(chartDataPerDay.entries()).map(([date, total]) => ({
+          date,
+          total,
+        })),
+      );
     } catch (err) {
       next(err);
     }
@@ -172,7 +153,7 @@ app.get(
 );
 
 // 404 handler
-app.use((err: Error, req: Request, res: Response, next: NextFunction) => {
+app.use((req: Request, res: Response) => {
   res.status(404).json({
     error: "Route not found",
     path: req.originalUrl,
@@ -182,6 +163,9 @@ app.use((err: Error, req: Request, res: Response, next: NextFunction) => {
 // Global error handler
 app.use((err: Error, req: Request, res: Response, next: NextFunction) => {
   console.error(err);
+  if (res.headersSent) {
+    return next(err);
+  }
   res.status(500).json({ error: "Internal server error" });
 });
 

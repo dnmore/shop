@@ -1,10 +1,10 @@
-import Link from "next/link"
-import { Button } from "@/components/ui/button"
 import { ProductsGrid } from "@/components/products/products-grid"
-import {getHomepageProducts} from "@/lib/data"
-export default async function Page() {
-  const data = await getHomepageProducts()
+import { getAllProducts } from "@/lib/data"
+import { FilterDrawer } from "@/components/filter/filter-drawer"
 
+export default async function Page() {
+  const data = await getAllProducts()
+  
   return (
     <div className="flex w-full flex-col">
       <section className="grid grid-cols-1">
@@ -23,9 +23,8 @@ export default async function Page() {
       <section className="flex w-full flex-col gap-5 px-5 py-10 lg:px-10">
         <div className="flex items-center justify-between">
           <h2 className="text-2xl sm:text-3xl">Products</h2>
-          <Button variant="link">
-            <Link href="/collections/all">View All</Link>
-          </Button>
+          
+          <FilterDrawer/>
         </div>
         <ProductsGrid productsData={data} />
       </section>
