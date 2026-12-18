@@ -1,7 +1,7 @@
 "use client"
 
 import { useCartStore } from "@/app/store/cart-store"
-
+import { motion } from "motion/react";
 import { Button } from "@/components/ui/button"
 import {
   Card,
@@ -23,6 +23,10 @@ export function ProductCard({ product }: { product: Product }) {
 
 
   return (
+    <motion.div initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.2 }}
+              viewport={{ once: true }}>
     <Card className="relative mx-auto w-full max-w-sm pt-0">
       <div className="absolute inset-0 z-30 aspect-video bg-black/35" />
       <img
@@ -45,5 +49,6 @@ export function ProductCard({ product }: { product: Product }) {
         </Button>
       </CardFooter>
     </Card>
+    </motion.div>
   )
 }
